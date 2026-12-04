@@ -10,6 +10,7 @@ import com.example.demo.model.entity.Category;
 import com.example.demo.model.entity.Product;
 import com.example.demo.model.entity.User;
 import com.example.demo.model.entity.enums.Role;
+import com.example.demo.repository.CategoryRepository;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.service.interfaces.ProductService;
@@ -28,16 +29,20 @@ import java.util.List;
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
 
-    public ProductServiceImpl(ProductRepository productRepository, UserRepository userRepository) {
+    public ProductServiceImpl(ProductRepository productRepository, UserRepository userRepository, CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.categoryRepository = categoryRepository;
     }
 
 
     @Override
     public ProductDTO createProduct(ProductCreateRequest request) {
         User currentUser = getCurrentUser();
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found"));
 
         Product product = new Product();
         product.setBrand(request.getBrand());
@@ -48,6 +53,7 @@ public class ProductServiceImpl implements ProductService {
         product.setPrice(request.getPrice());
         product.setImageUrl(request.getImageUrl());
         product.setSeller(currentUser);
+        product.setCategory(category);
 
         Product saved = productRepository.save(product);
 
@@ -94,12 +100,16 @@ public class ProductServiceImpl implements ProductService {
 
         checkOwnerOrAdmin(product);
 
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+
         product.setBrand(request.getBrand());
         product.setModel(request.getModel());
         product.setRating(request.getRating());
         product.setDescription(request.getDescription());
         product.setAmount(request.getAmount());
         product.setPrice(request.getPrice());
+        product.setCategory(category);
         product.setImageUrl(request.getImageUrl());
 
         Product updated = productRepository.save(product);
@@ -155,6 +165,15 @@ public class ProductServiceImpl implements ProductService {
         dto.setPrice(product.getPrice());
         dto.setImageUrl(product.getImageUrl());
         dto.setRating(product.getRating());
+
+        if (product.getCategory() != null) {
+            dto.setCategoryId(product.getCategory().getId());
+        }
+
+        if (product.getSeller() != null) {
+            dto.setSellerId(product.getSeller().getId());
+            dto.setSellerUsername(product.getSeller().getUsername());
+        }
         return dto;
     }
 }

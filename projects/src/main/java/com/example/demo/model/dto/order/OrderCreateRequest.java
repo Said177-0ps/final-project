@@ -1,4 +1,4 @@
-package com.example.demo.model.dto;
+package com.example.demo.model.dto.order;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -12,7 +12,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderRequest {
+public class OrderCreateRequest {
+
     @NotBlank(message = "Name is required")
     private String name;
 
@@ -20,11 +21,11 @@ public class OrderRequest {
     private String surname;
 
     @NotBlank(message = "Email is required")
-    @Email(message = "Wrong email format")
+    @Email(message = "Invalid email format")
     private String email;
 
-    @NotBlank(message = "Phone is required")
-    private String phone;
+    @NotNull(message = "Phone is required")
+    private Long phone;
 
     @NotBlank(message = "Country is required")
     private String country;
@@ -37,7 +38,4 @@ public class OrderRequest {
 
     @NotBlank(message = "Zip code is required")
     private String zipCode;
-
-    @NotNull(message = "User ID is required")
-    private Long userId;
 }

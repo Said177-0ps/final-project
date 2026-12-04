@@ -1,9 +1,6 @@
 package com.example.demo.model.dto.product;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,6 +29,10 @@ public class ProductUpdateRequest {
     private Long amount;
 
     private String imageUrl;
+
+    @NotNull(message = "Category ID is required")
+    @Positive(message = "Category ID must be positive")
+    private Long categoryId;
 
     @NotNull(message = "Amount is required")
     @PositiveOrZero(message = "Amount cannot be negative")

@@ -22,5 +22,5 @@ public class ProductDTO {
     private Long categoryId;
 
     private Long sellerId;
-    private Long sellerUsername;
+    private String sellerUsername;
 }

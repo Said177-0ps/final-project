@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.model.dto.auth.LoginRequest;
+import com.example.demo.model.dto.auth.LoginResponse;
 import com.example.demo.model.dto.auth.RegisterRequest;
 import com.example.demo.service.interfaces.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,7 +28,7 @@ public class AuthRestController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest loginRequest) {
+    public LoginResponse login(@RequestBody LoginRequest loginRequest) {
         return authService.login(loginRequest);
     }
 }

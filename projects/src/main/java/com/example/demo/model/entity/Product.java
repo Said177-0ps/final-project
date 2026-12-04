@@ -24,8 +24,8 @@ public class Product {
     private Double rating;
     private Role role;
 
-    @ManyToOne
-    @JoinColumn(name = "seller_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "seller_id", nullable = false)
     private User seller;
 
     @ManyToOne

@@ -2,10 +2,7 @@ package com.example.demo.model.entity;
 
 import com.example.demo.model.entity.enums.Status;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -14,6 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@Builder
 @Table(name = "orders")
 public class Order {
     @Id
@@ -29,7 +27,9 @@ public class Order {
     private String zipCode;
     private Long totalPrice;
 
+    @Enumerated(EnumType.STRING)
     private Status status;
+
     private LocalDateTime createdAt;
 
     @ManyToOne

@@ -4,6 +4,7 @@ import com.example.demo.exception.BadRequestException;
 import com.example.demo.exception.EmailAlreadyExists;
 import com.example.demo.exception.UsernameAlreadyExists;
 import com.example.demo.model.dto.auth.LoginRequest;
+import com.example.demo.model.dto.auth.LoginResponse;
 import com.example.demo.model.dto.auth.RegisterRequest;
 import com.example.demo.model.entity.User;
 import com.example.demo.model.entity.enums.Role;
@@ -81,7 +82,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public String login(LoginRequest loginRequest) {
+    public LoginResponse login(LoginRequest loginRequest) {
         User user = userRepository.findByUsername(loginRequest.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not registered"));
 
@@ -92,6 +93,11 @@ public class AuthServiceImpl implements AuthService {
         if (!user. isEnabled()) {
             throw new RuntimeException("Account not verified");
         }
-        return jwtService.generateToken(user.getUsername(), user.getRole().name());
+        String token = jwtService.generateToken(user.getUsername(), user.getRole().name());
+
+        return LoginResponse.builder()
+                .accessToken(token)
+                .tokenType("Bearer")
+                .build();
     }
 }

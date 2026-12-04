@@ -32,7 +32,7 @@ public class ProductController {
 
 
     @GetMapping("/all")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'SELLER')")
+    @PreAuthorize("hasAnyRole('USER', 'SELLER', 'ADMIN')")
     public Page<ProductDTO> getAll(
             @RequestParam (defaultValue = "0") int page,
             @RequestParam (defaultValue = "5") int size,
@@ -43,7 +43,7 @@ public class ProductController {
     }
 
     @GetMapping("/filter")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'SELLER')")
+    @PreAuthorize("hasAnyRole('USER', 'SELLER', 'ADMIN')")
     public Page<ProductDTO> filterProducts(
             @RequestParam (defaultValue = "0") int page,
             @RequestParam (defaultValue = "5") int size,
@@ -68,13 +68,13 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'SELLER')")
+    @PreAuthorize("hasAnyRole('USER', 'SELLER', 'ADMIN')")
     public ProductDTO getProductById(@PathVariable Long id) {
         return productService.getProductById(id);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
+    @PreAuthorize("hasAnyRole('SELLER', 'ADMIN')")
     public ProductDTO updateProduct(@PathVariable Long id, @RequestBody @Valid ProductUpdateRequest request) throws AccessDeniedException {
         return productService.updateProduct(id, request);
     }

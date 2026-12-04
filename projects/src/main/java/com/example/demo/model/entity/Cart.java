@@ -20,6 +20,4 @@ public class Cart {
     @OneToOne
     @JoinColumn(name = "userId")
     private User user;
-
-
 }

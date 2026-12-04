@@ -1,4 +1,4 @@
-package com.example.demo.model.dto;
+package com.example.demo.model.dto.cart;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -11,14 +11,11 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class CartItemRequest {
+public class AddToCartRequest {
     @NotNull(message = "Quantity is required")
     @Positive(message = "Quantity must be greater than zero")
     private Long quantity;
-
-    @NotNull(message = "Cart id is required")
-    private Long cartId;
-
+    
     @NotNull(message = "Product Id is required")
     private Long productId;
 }

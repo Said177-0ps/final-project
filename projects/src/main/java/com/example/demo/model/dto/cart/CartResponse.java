@@ -1,9 +1,11 @@
-package com.example.demo.model.dto;
+package com.example.demo.model.dto.cart;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.List;
 
 @Getter
 @Setter
@@ -12,4 +14,6 @@ import lombok.Setter;
 public class CartResponse {
     private Long id;
     private Long userId;
+    private List<CartItemResponse> items;
+    private Long totalPrice;
 }
